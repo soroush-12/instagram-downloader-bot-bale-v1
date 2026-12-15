@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: instasave-bale-webhook
+    runtime: python
+    region: frankfurt
+    plan: starter
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn main:app --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: DATA_DIR
+        value: /var/data
+      - key: BALE_BOT_TOKEN
+        sync: false
+      - key: BALE_WEBHOOK_SECRET
+        sync: false
+      - key: BALE_ADMIN_IDS
+        sync: false
+      - key: BALE_BOT_USERNAME
+        value: InstaSaveBaleBot
+      - key: BALE_QUEUE_WORKERS
+        value: "2"
+    disk:
+      name: instasave-data
+      mountPath: /var/data
+      sizeGB: 1

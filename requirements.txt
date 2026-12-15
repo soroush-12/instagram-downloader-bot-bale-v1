@@ -1,0 +1,5 @@
+Flask>=3.0,<4.0
+gunicorn>=22.0,<24.0
+requests>=2.31,<3.0
+yt-dlp>=2025.1.15
+instaloader>=4.14
